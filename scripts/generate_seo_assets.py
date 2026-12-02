@@ -11,6 +11,11 @@ from xml.sax.saxutils import escape
 ROOT = Path(__file__).resolve().parents[1]
 SITE_URL = "https://bauhaus.com.tw"
 TODAY = date.today().isoformat()
+STOREFRONT_CHECK = (
+    "storefront-lease-check.html",
+    "台中租店面開業前檢查",
+    "簽約前整理使用執照用途、樓層、圖說與裝修需求，產生可列印的建管備件清單。",
+)
 
 
 def read_json(path: Path) -> dict:
@@ -473,7 +478,7 @@ def write_urban_renewal_page(site: dict) -> None:
 
 
 def write_search_index(site: dict, taichung: dict, nlma: dict) -> None:
-    services = "\n".join(
+    services = link_item(*STOREFRONT_CHECK) + "\n" + "\n".join(
         link_item(
             service_href(service),
             service.get("title", ""),
@@ -599,6 +604,7 @@ def main() -> None:
     urls: list[tuple[str, str, str]] = [
         (url("index.html"), "1.0", "weekly"),
         (url("search-index.html"), "0.9", "weekly"),
+        (url(STOREFRONT_CHECK[0]), "0.9", "monthly"),
         (url("about.html"), "0.9", "monthly"),
         (url("projects.html"), "0.9", "monthly"),
         (url("central-interpretations.html"), "0.8", "monthly"),
