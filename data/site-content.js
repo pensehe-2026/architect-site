@@ -7,8 +7,8 @@ window.SITE_CONTENT = {
   "introTitle": "用建築設計、法規顧問與工程整合能力，建立可被信任的專業決策平台。",
   "studioIntro": "何中揚建築師事務所與宇邑空間設計以企業級資訊架構呈現服務能力：從基地評估、建築設計、公共工程、老屋延壽、都市更新、室內設計、工程承攬到公共安全檢查，將作品、流程、法規與表單集中整理，協助業主快速判斷風險、成本與可執行路徑。",
   "contactTitle": "把基地條件、建物現況、申請需求或設計想法寄來，我們會協助整理可執行的下一步。",
-  "version": "2026.12.01-auto",
-  "lastUpdated": "2026-12-01T16:59:59+08:00",
+  "version": "2026.12.02-auto",
+  "lastUpdated": "2026-12-02T16:01:43+08:00",
   "metrics": [
     {
       "value": "2",
@@ -453,18 +453,46 @@ window.SITE_CONTENT = {
   ],
   "updates": [
     {
-      "date": "2026-08-31",
-      "title": "修正「臺中市一定規模以上或特殊結構物範圍」，並自115年8月31日起生效。",
-      "category": "台中公告",
-      "summary": "中市都工字第1150183326號公告",
-      "href": "taichung-regulation-detail.html?id=GL004816"
+      "date": "2026-10-22",
+      "title": "都市計畫法臺中市施行自治條例",
+      "category": "台中法規",
+      "summary": "自治條例｜府授法規字第1150362055號令",
+      "href": "taichung-regulation-detail.html?id=GL002020"
+    },
+    {
+      "date": "2026-10-22",
+      "title": "臺中市營建賸餘土石方管理自治條例",
+      "category": "台中法規",
+      "summary": "自治條例｜府授法規字第1150360829號令",
+      "href": "taichung-regulation-detail.html?id=GL001704"
     },
     {
       "date": "2026-08-31",
       "title": "修正本市建築物施工管理相關作業規定及表單，並自115年8月31日起生效。",
-      "category": "台中公告",
-      "summary": "中市都工字第11501833261號公告",
+      "category": "台中法規",
+      "summary": "公告｜中市都工字第11501833261號公告",
       "href": "taichung-regulation-detail.html?id=GL004817"
+    },
+    {
+      "date": "2026-08-31",
+      "title": "修正「臺中市一定規模以上或特殊結構物範圍」，並自115年8月31日起生效。",
+      "category": "台中法規",
+      "summary": "公告｜中市都工字第1150183326號公告",
+      "href": "taichung-regulation-detail.html?id=GL004816"
+    },
+    {
+      "date": "2026-07-13",
+      "title": "公告「本府為辦理民間工程運送營建剩餘土石方至臺中港之相關推薦機制及回饋金基準訂定事宜。」",
+      "category": "台中法規",
+      "summary": "公告｜府授都工字第11502355761號公告",
+      "href": "taichung-regulation-detail.html?id=GL004803"
+    },
+    {
+      "date": "2026-07-10",
+      "title": "為訂定本府辦理民間建築工程運送營建剩餘土石方至臺中港之申請書件（各階段申請書、切結書）與流程圖等相關事宜，並自即日起生效。",
+      "category": "台中法規",
+      "summary": "公告｜府授都工字第11502320871號公告",
+      "href": "taichung-regulation-detail.html?id=GL004802"
     },
     {
       "date": "2026-06-25",

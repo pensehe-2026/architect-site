@@ -10,20 +10,57 @@ SITE_JSON = ROOT / "data" / "site-content.json"
 SITE_JS = ROOT / "data" / "site-content.js"
 TAICHUNG_JSON = ROOT / "data" / "taichung-regulations.json"
 TAIPEI = timezone(timedelta(hours=8))
+AUTO_UPDATE_LIMIT = 6
+RELEVANT_TERMS = (
+    "建築",
+    "結構",
+    "都市計畫",
+    "營建",
+    "土石方",
+    "住宅",
+    "室內裝修",
+    "使用執照",
+    "建造執照",
+    "公共設施",
+    "危老",
+    "都市更新",
+)
+EXCLUDED_TERMS = (
+    "職場霸凌",
+    "小額採購",
+    "分層負責",
+    "廉政",
+    "人事",
+)
+
+
+def is_relevant(item: dict) -> bool:
+    title = str(item.get("title", ""))
+    return any(term in title for term in RELEVANT_TERMS) and not any(term in title for term in EXCLUDED_TERMS)
 
 
 def main() -> None:
     site = json.loads(SITE_JSON.read_text(encoding="utf-8-sig"))
     taichung = json.loads(TAICHUNG_JSON.read_text(encoding="utf-8-sig"))
 
+    candidates = [
+        item
+        for category in taichung.get("categories", [])
+        for item in category.get("items", [])
+        if item.get("date") and is_relevant(item)
+    ]
+    candidates.sort(key=lambda item: (item.get("date", ""), item.get("id", "")), reverse=True)
+
     latest_updates = []
-    for item in taichung["latestAnnouncements"][:2]:
+    for item in candidates[:AUTO_UPDATE_LIMIT]:
+        category_name = item.get("categoryName") or item.get("type") or "法規"
+        document_number = item.get("fields", {}).get("發文字號") or "臺中市政府主管法規查詢系統"
         latest_updates.append(
             {
-                "date": item.get("date") or "2026-06-02",
+                "date": item["date"],
                 "title": item["title"],
-                "category": "台中公告",
-                "summary": item.get("fields", {}).get("發文字號") or "臺中市政府主管法規查詢系統都市發展類公告。",
+                "category": "台中法規",
+                "summary": f"{category_name}｜{document_number}",
                 "href": f"taichung-regulation-detail.html?id={item['id']}",
             }
         )
@@ -31,7 +68,7 @@ def main() -> None:
     existing_updates = [
         item
         for item in site.get("updates", [])
-        if not (item.get("category") == "台中公告" and str(item.get("href", "")).startswith("taichung-regulation-detail.html?id="))
+        if not str(item.get("href", "")).startswith("taichung-regulation-detail.html?id=")
     ]
     site["updates"] = latest_updates + existing_updates
 

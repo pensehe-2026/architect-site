@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import re
 import time
+from datetime import datetime, timezone, timedelta
 from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
@@ -16,6 +17,7 @@ OUT_DIR = ROOT / "assets" / "regulations" / "taichung"
 PAGES_DIR = OUT_DIR / "pages"
 FILES_DIR = OUT_DIR / "files"
 DATA_DIR = ROOT / "data"
+TAIPEI = timezone(timedelta(hours=8))
 
 CATEGORIES = [
     {"id": "030801", "slug": "ordinances", "name": "自治條例"},
@@ -229,7 +231,7 @@ def build() -> dict[str, object]:
     return {
         "source": "臺中市政府主管法規查詢系統",
         "sourceUrl": urljoin(BASE_URL, "LawCategoryMain.aspx?type=M&CategoryID=0308"),
-        "generatedAt": "2026-06-02T00:00:00+08:00",
+        "generatedAt": datetime.now(TAIPEI).replace(microsecond=0).isoformat(),
         "total": len(all_items),
         "categories": categories,
         "latestAnnouncements": announcements[:2],
