@@ -248,12 +248,13 @@ h1 {
 .need-path-card p { margin:0 0 24px; color:var(--muted); line-height:1.75; }
 .need-path-card strong { margin-top:auto; color:var(--moss); }
 .storefront-page .detail-main { width:min(1160px,calc(100% - 36px)); }
-.storefront-intro h1 { max-width:920px; font-size:clamp(34px,5vw,64px); line-height:1.08; }
+.storefront-intro h1 { max-width:none; font-size:clamp(34px,4.1vw,50px); line-height:1.08; white-space:nowrap; }
 .storefront-intro>p:not(.eyebrow):not(.source-stamp) { max-width:860px; font-size:18px; line-height:1.8; }
 .lease-input-grid { display:grid; grid-template-columns:1fr; gap:14px; }
 .lease-input-grid label { display:grid; gap:7px; color:#273c45; font-weight:700; }
 .lease-input-grid input { width:100%; box-sizing:border-box; border:1px solid #b8c8ce; border-radius:8px; padding:12px; background:#fff; color:#172d36; font:inherit; }
 .lease-result-section li.lease-rule-advice { margin:14px 0; padding:14px 16px; border-left:4px solid #b87b22; border-radius:6px; background:#fff5df; color:#53380f; font-weight:700; }
+@media (max-width:760px) { .storefront-intro h1 { font-size:clamp(32px,10vw,44px); white-space:normal; } }
 .lease-tool { display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:24px; align-items:start; }
 .lease-form,.lease-result { padding:clamp(22px,4vw,38px); border:1px solid var(--line); border-radius:16px; background:#fff; }
 .lease-form fieldset { margin:0 0 24px; padding:0; border:0; }
