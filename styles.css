@@ -3619,6 +3619,20 @@ h1 {
 .renewal-sheet-grid h3, .regional-policy-grid h3 { margin: 0 0 10px; color: var(--ink); font-size: 19px; }
 .renewal-sheet-grid p, .regional-policy-grid p { margin: 8px 0; line-height: 1.7; }
 .renewal-sheet-note { margin-top: 18px; padding-top: 12px; border-top: 2px solid var(--steel); }
+.renewal-risk, .renewal-local-rules, .renewal-partners { scroll-margin-top: 112px; }
+.renewal-risk > p, .renewal-partners > p { line-height: 1.8; }
+.renewal-local-rules { border-left: 4px solid var(--steel); background: #fbfdfd; }
+.renewal-local-rules li { margin: 10px 0; line-height: 1.75; }
+.renewal-local-rules > p { margin-bottom: 0; color: var(--muted); line-height: 1.75; }
+.renewal-risk-grid, .renewal-partner-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 24px 0; }
+.renewal-risk-grid article, .renewal-partner-grid article { padding: 24px; border: 1px solid var(--line); background: #fff; }
+.renewal-risk-grid h3, .renewal-partner-grid h3 { margin: 0 0 12px; font-size: 20px; color: var(--ink); }
+.renewal-risk-grid li { margin: 8px 0; line-height: 1.7; }
+.renewal-risk-grid p, .renewal-partner-grid p { line-height: 1.75; }
+.renewal-risk-source { font-size: 14px; color: var(--muted); }
+.renewal-partners { background: #f3f8fa; }
+.renewal-partner-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.renewal-partners .detail-actions { margin-top: 20px; }
 .regional-policy-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 20px 0; }
 .regional-policy-grid small { display: block; margin-top: 12px; color: var(--muted); }
 .regional-law-note { margin-top: 20px; padding: 22px; border-left: 4px solid var(--steel); background: #fff; }
@@ -3627,14 +3641,14 @@ h1 {
 .regional-law-note p { margin-bottom: 0; }
 .renewal-route { display: grid; grid-template-columns: .8fr 1.2fr; gap: 24px; }
 @media (max-width: 780px) {
-  .renewal-sheet-grid, .regional-policy-grid, .renewal-route { grid-template-columns: 1fr; }
+  .renewal-sheet-grid, .regional-policy-grid, .renewal-route, .renewal-risk-grid, .renewal-partner-grid { grid-template-columns: 1fr; }
 }
 @media print {
   body.urban-renewal-page .site-header, body.urban-renewal-page .breadcrumb, body.urban-renewal-page .detail-shell, body.urban-renewal-page .expertise-note, body.urban-renewal-page .site-footer, body.urban-renewal-page .service-detail-content > :not(.renewal-meeting), .renewal-print-button { display: none !important; }
   body.urban-renewal-page .detail-main, body.urban-renewal-page .service-detail-content, body.urban-renewal-page .renewal-meeting { display: block !important; width: 100%; max-width: none; margin: 0; padding: 0; border: 0; box-shadow: none; background: #fff; }
   .renewal-sheet-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .renewal-sheet-grid section { break-inside: avoid; padding: 10px; }
-  .renewal-sheet-grid p { font-size: 11pt; }
+  .renewal-sheet-grid p { font-size: 10pt; }
   .renewal-meeting .detail-section-heading { margin-bottom: 8px; }
   .renewal-meeting h2 { font-size: 22pt; }
   @page { size: A4; margin: 14mm; }
