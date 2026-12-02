@@ -1102,6 +1102,52 @@ h1 {
   line-height: 1.12;
 }
 
+/* Collaboration page */
+.collaboration-hero { position: relative; overflow: hidden; }
+.collaboration-hero::after { content: ""; position: absolute; right: -100px; bottom: -145px; width: 360px; height: 360px; border: 1px solid rgba(20, 83, 111, .14); border-radius: 50%; pointer-events: none; }
+.collaboration-hero h1 { max-width: 820px; font-size: clamp(38px, 6vw, 74px); line-height: 1.04; }
+.collaboration-hero p { position: relative; z-index: 1; }
+.collaboration-section { margin-top: 28px; }
+.collaboration-card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.collaboration-card-grid article, .collaboration-way-grid article { padding: 24px; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+.collaboration-card-grid span { color: var(--accent); font-size: 12px; font-weight: 800; letter-spacing: .12em; }
+.collaboration-card-grid h3, .collaboration-way-grid h3, .collaboration-process h3 { margin: 8px 0; color: var(--ink); font-size: 19px; }
+.collaboration-card-grid p, .collaboration-way-grid p, .collaboration-process p { margin: 0; color: var(--muted); line-height: 1.75; }
+.collaboration-way-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.collaboration-principles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; margin: 0; padding: 1px; list-style: none; background: var(--line); }
+.collaboration-principles li { padding: 20px; background: #fff; color: var(--muted); line-height: 1.7; }
+.collaboration-principles strong { color: var(--ink); }
+.collaboration-process { display: grid; gap: 1px; margin: 0; padding: 1px; list-style: none; background: var(--line); }
+.collaboration-process li { display: grid; grid-template-columns: 54px minmax(0, 1fr); gap: 18px; align-items: start; padding: 20px; background: #fff; }
+.collaboration-process li > span { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--steel); color: #fff; font-weight: 800; }
+.collaboration-process h3 { margin-top: 0; }
+.collaboration-prep { display: grid; grid-template-columns: .9fr 1.1fr; gap: 30px; }
+.collaboration-prep ul { margin: 0; padding-left: 20px; color: var(--ink); line-height: 2; }
+.collaboration-note { grid-column: 1 / -1; margin: 0; padding: 16px 18px; border-left: 3px solid var(--accent); background: #f5f7f6; color: var(--muted); line-height: 1.7; }
+.collaboration-faq { display: grid; gap: 10px; }
+.collaboration-faq details { border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+.collaboration-faq summary { padding: 18px 20px; color: var(--ink); font-weight: 800; cursor: pointer; }
+.collaboration-faq details p { margin: 0; padding: 0 20px 20px; color: var(--muted); line-height: 1.75; }
+.collaboration-cta, .collaboration-home { display: flex; align-items: end; justify-content: space-between; gap: 30px; padding: clamp(28px, 5vw, 54px); background: var(--ink); color: #fff; }
+.collaboration-cta { margin-top: 28px; border-radius: 8px; }
+.collaboration-cta h2, .collaboration-home h2 { max-width: 780px; margin: 0; color: #fff; font-size: clamp(28px, 4vw, 46px); line-height: 1.12; }
+.collaboration-cta p, .collaboration-home p { max-width: 760px; color: rgba(255,255,255,.72); }
+.collaboration-cta .eyebrow, .collaboration-home .eyebrow { color: #8bd5e8; }
+.collaboration-cta .detail-button.secondary { border-color: rgba(255,255,255,.7); color: #fff; }
+.collaboration-home { width: min(1180px, calc(100% - 36px)); margin: 72px auto 0; border-radius: 8px; }
+.collaboration-home .button { flex: 0 0 auto; }
+
+@media (max-width: 900px) {
+  .collaboration-way-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .collaboration-cta, .collaboration-home { align-items: flex-start; flex-direction: column; }
+}
+
+@media (max-width: 640px) {
+  .collaboration-card-grid, .collaboration-way-grid, .collaboration-principles, .collaboration-prep { grid-template-columns: 1fr; }
+  .collaboration-note { grid-column: auto; }
+  .collaboration-card-grid article, .collaboration-way-grid article { padding: 20px; }
+}
+
 .process-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
