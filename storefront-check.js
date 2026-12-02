@@ -13,7 +13,9 @@
   const unique = (items) => [...new Set(items)];
   const checked = (name) => [...form.querySelectorAll(`input[name="${name}"]:checked`)].map((node) => node.value);
   const renderList = (target, items) => {
-    target.innerHTML = unique(items).map((item) => `<li>${item}</li>`).join("");
+    target.innerHTML = unique(items)
+      .map((item) => `<li${item.includes("【放寬規定建議") ? ' class="lease-rule-advice"' : ""}>${item}</li>`)
+      .join("");
   };
   const renderDownloads = (target, items) => {
     const uniqueItems = [...new Map(items.map((item) => [item.href, item])).values()];
@@ -36,6 +38,7 @@
     const conditions = checked("conditions");
     const area = Number.parseFloat(form.elements.area.value) || null;
     const roadWidth = Number.parseFloat(form.elements.roadWidth.value) || null;
+    const setback = Number.parseFloat(form.elements.setback.value) || null;
     const buildingFloors = Number.parseInt(form.elements.buildingFloors.value, 10) || null;
     const documents = [...baseDocuments];
     const checks = [];
@@ -124,6 +127,7 @@
         const hasIndependentEntry = conditions.includes("independent-entry");
         const baseAreaFits = area && (area <= 500 || (buildingFloors === 1 && area <= 1500));
         zoning.push("【限制】住宅區原則限制健身房、健身服務場所、室內運動及健身休閒場所；須符合自治條例的放寬條件，不能只因建物現況已有營業即推定合法。 ");
+        zoning.push("【放寬規定建議｜第18條之1】本案如要主張住宅區健身休閒場所放寬，建議送件前逐項核對單層面積、是否單一層樓建築物、15公尺臨路或獨棟例外、設置樓層、獨立出入口及公寓大廈同意文件，並在初評或申請圖說上明確註記適用條文。 ");
         if (!area) zoning.push("【仍須確認】尚未輸入本戶同一樓層使用面積，無法比對一般500㎡門檻或單層建築物合計1,500㎡門檻。 ");
         else if (baseAreaFits) zoning.push(`【可能放寬】目前輸入面積 ${area}㎡，在一般500㎡門檻內${buildingFloors === 1 ? "，且屬單層建築時亦可再核對合計1,500㎡條件" : ""}；仍須同時符合樓層、出入口及個別都市計畫規定。 `);
         else zoning.push(`【限制】目前輸入面積 ${area}㎡，超過一般500㎡門檻${buildingFloors === 1 ? "且超過單層建築1,500㎡門檻" : buildingFloors ? `；目前輸入為地上 ${buildingFloors} 層，不能套用單一層樓建築物的1,500㎡條件` : "；若實為單一層樓建築物，請補輸入總樓層數再核對1,500㎡條件"}。若符合15公尺臨路或獨棟條件，仍可再核對面積限制例外。 `);
@@ -143,8 +147,26 @@
         if (floor === "upper5to6") zoning.push(roadWidth && roadWidth >= 10 ? `【可能符合】五至六樓主要出入口面臨 ${roadWidth} 公尺道路，達10公尺門檻。 ` : "【限制／資料不足】設於五至六樓時，主要出入口應面臨10公尺以上道路。 ");
         if (floor === "upper7to10") zoning.push(roadWidth && roadWidth >= 12 ? `【可能符合】七至十樓主要出入口面臨 ${roadWidth} 公尺道路，達12公尺門檻。 ` : "【限制／資料不足】設於七至十樓時，主要出入口應面臨12公尺以上道路。 ");
         if (area && area > 500) zoning.push("【限制】住宅區及商業區的補習（訓練）班每層樓地板面積不得超過500㎡。 ");
-      } else if (use === "restaurant" || use === "large-restaurant") {
-        zoning.push("住宅區＋餐飲場所：應注意樓層、獨立出入口及面積限制；樓地板面積超過500㎡的大型飲食店另有道路、樓層及退縮等條件。 ");
+      } else if (use === "restaurant" || use === "large-restaurant" || use === "retail") {
+        const isRetail = use === "retail";
+        const largeThreshold = isRetail ? 1000 : 500;
+        const useLabel = isRetail ? "商場（店）" : "飲食店";
+        const allowedFloor = ["ground", "second", "basement"].includes(floor);
+        const hasIndependentEntry = conditions.includes("independent-entry");
+        const treatedAsLarge = use === "large-restaurant" || (area && area > largeThreshold);
+        zoning.push(`住宅區＋${useLabel}：應先依面積判斷適用第19條的一般許可條件，或第20條的大型${useLabel}面積限制例外。 `);
+        if (!area && use !== "large-restaurant") {
+          zoning.push(`【仍須確認】尚未輸入面積，無法判斷是否超過${useLabel}${largeThreshold}㎡門檻；未超過時檢查第19條，超過時改檢查第20條，建議先取得核准圖說或測繪面積。 `);
+        } else if (!treatedAsLarge) {
+          zoning.push(`【放寬規定建議｜第19條】${useLabel}未超過${largeThreshold}㎡時，建議確認設於一樓、二樓或地下一樓，並具有獨立出入口；如使用共同出入口，應先取得公寓大廈區分所有權人會議同意。 `);
+          zoning.push(allowedFloor ? "【可能符合】目前樓層位於第19條列舉範圍。 " : "【限制】目前樓層不在第19條列舉的一樓、二樓或地下一樓範圍。 ");
+          if (!hasIndependentEntry) zoning.push("【資料不足】尚未勾選獨立出入口；若為共同出入口，應準備區分所有權人會議同意文件。 ");
+        } else {
+          zoning.push(`【放寬規定建議｜第20條】大型${useLabel}如要不受第18條第12款面積限制，三項條件須同時確認：主要出入口面臨20公尺以上道路、位於一樓／二樓／地下一樓、建築物自道路境界線退縮6公尺以上空地（不包括地下室）。建議在簽約前取得道路寬度與退縮尺寸的可查證資料。 `);
+          zoning.push(roadWidth && roadWidth >= 20 ? `【可能符合】目前輸入臨路 ${roadWidth} 公尺，達第20條20公尺門檻。 ` : "【限制／資料不足】目前未確認達到主要出入口面臨20公尺以上道路。 ");
+          zoning.push(allowedFloor ? "【可能符合】目前樓層位於第20條列舉範圍。 " : "【限制】目前樓層不在第20條列舉的一樓、二樓或地下一樓範圍。 ");
+          zoning.push(setback && setback >= 6 ? `【可能符合】目前輸入退縮 ${setback} 公尺，達第20條6公尺門檻。 ` : "【限制／資料不足】目前未確認建築物自道路境界線退縮達6公尺以上空地。 ");
+        }
       } else if (use === "hotel") {
         zoning.push("住宅區＋旅館：旅館原則上屬限制項目，須先確認是否取得目的事業主管機關核准，並另核對住宅區旅館設置及個別細部計畫規定。 ");
       } else if (use === "clinic") {
