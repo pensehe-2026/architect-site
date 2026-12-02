@@ -72,7 +72,7 @@
     if (floor === "basement" || floor === "upper") checks.push("所在樓層是否允許預計用途，以及直通樓梯與避難路徑條件");
     if (building.includes("condominium")) {
       documents.push("建物測量成果圖（可向所有權人索取，或依案件需要申請）");
-      documents.push("社區規約（如有）");
+      documents.push("社區規約（如有，確認是否有用途或工程排除條款）");
       checks.push("集合住宅的共用部分、外牆、樓梯或管線是否受社區規約及公寓大廈管理約定限制");
       downloads.push({
         title: "（大樓）面積計算表",
@@ -80,6 +80,9 @@
         href: "assets/regulations/building-practice/taichung/(大樓)面積計算表-1040615.pdf",
         direct: true,
       });
+    }
+    if (use === "restaurant" && building.includes("condominium")) {
+      checks.push("確認社區規約是否排除或限制餐廳、飲料店、油煙、排煙排氣或營業行為");
     }
     if (works.includes("partition")) checks.push("新增或拆除隔間是否涉及室內裝修許可及避難動線調整");
     if (works.includes("ceiling")) checks.push("天花、牆面與裝修材料是否需要納入室內裝修審查");
@@ -101,6 +104,20 @@
     if (works.includes("facade")) {
       documents.push("立面變更前後的各向立面圖，標示開口、材料、尺寸與招牌位置");
       checks.push("立面變更是否涉及外牆、開口、防火、結構、招牌或集合住宅共用部分");
+    }
+    const communitySensitiveWorks = ["unit-merge-split", "floor-slab", "facade", "entrance"];
+    if (communitySensitiveWorks.some((work) => works.includes(work))) {
+      documents.push("社區規約（如有，確認合戶、分戶、樓板、立面或大門位置變更是否有排除或禁止條款）");
+      checks.push("若屬集合住宅，先確認社區規約及管理約定是否允許本次變更，避免完成設計後才發現排除條款");
+    }
+    if (works.includes("unit-merge-split")) checks.push("合戶或分戶是否涉及共用部分、分間牆、權利範圍及建物登記調整");
+    if (works.includes("floor-slab")) {
+      documents.push("樓板變更前後的結構平面圖及必要的結構計算書");
+      checks.push("樓板變更是否影響主要構造、防火區劃、上下層權益及結構安全");
+    }
+    if (works.includes("entrance")) {
+      documents.push("大門位置變更前後的平面圖及相關立面圖");
+      checks.push("大門位置變更是否影響共用走廊、避難動線、防火門或集合住宅共用部分");
     }
     if (!records.includes("license")) checks.push("先向房東取得使用執照或合法建物資料，避免簽約後才發現用途不符");
     if (!records.includes("drawings")) checks.push("確認是否能取得核准竣工圖；沒有圖說時需預留申請或測繪時間");
