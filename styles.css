@@ -256,6 +256,7 @@ h1 {
 .lease-form legend { margin-bottom:12px; font-size:18px; font-weight:700; }
 .lease-choice-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
 .lease-choice { display:flex; gap:10px; align-items:flex-start; padding:13px 14px; border:1px solid var(--line); border-radius:10px; background:#f8fafb; cursor:pointer; }
+.lease-choice-wide { grid-column:1 / -1; }
 .lease-choice input { margin-top:4px; }
 .lease-form select { width:100%; min-height:48px; padding:0 42px 0 14px; border:1px solid var(--line); border-radius:10px; background:#fff; color:var(--ink); font:inherit; }
 .lease-result[hidden] { display:none; }
@@ -266,13 +267,26 @@ h1 {
 .lease-result-section li { margin-bottom:8px; }
 .lease-notice { padding:15px 17px; border-left:4px solid #b8892c; background:#fff7df; color:#5f4b1f; }
 .lease-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:26px; }
+.lease-download-note { margin:0 0 12px; color:var(--muted); font-size:15px; }
+.lease-downloads { display:grid; gap:10px; }
+.lease-download { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:4px 16px; padding:14px 16px; border:1px solid var(--line); border-radius:10px; background:#f8fafb; color:var(--ink); }
+.lease-download strong,.lease-download span { min-width:0; }
+.lease-download span { color:var(--muted); font-size:14px; }
+.lease-download b { grid-column:2; grid-row:1 / span 2; align-self:center; color:var(--accent); font-size:14px; }
+.lease-brand-footer { display:grid; gap:5px; margin-top:28px; padding:18px 20px; border-top:3px solid var(--accent); background:#eef3f5; }
+.lease-brand-footer strong { font-size:19px; color:var(--ink); }
+.lease-brand-footer span { font-size:14px; font-weight:700; }
+.lease-brand-footer small { color:var(--muted); font-size:13px; line-height:1.6; }
 .lease-contact-strip { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
 .lease-contact-strip a { padding:18px; border:1px solid var(--line); border-radius:12px; background:#fff; color:var(--ink); text-align:center; font-weight:700; }
 
 @media print {
   .storefront-page .site-header,.storefront-page .breadcrumb,.storefront-page .lease-form,.storefront-page .lease-contact-strip,.storefront-page .site-footer,.storefront-page .no-print { display:none!important; }
   .storefront-page .detail-main,.storefront-page .lease-tool { display:block; width:100%; }
-  .storefront-page .lease-result { border:0; padding:0; }
+  .storefront-page .lease-result { position:relative; border:0; padding:0; }
+  .storefront-page .lease-result::before { content:"何中揚建築師事務所"; position:fixed; z-index:0; left:50%; top:46%; width:110%; transform:translate(-50%,-50%) rotate(-28deg); color:#163b4a; opacity:.065; font-size:64px; font-weight:800; letter-spacing:.08em; text-align:center; white-space:nowrap; pointer-events:none; }
+  .storefront-page .lease-result > * { position:relative; z-index:1; }
+  .storefront-page .lease-brand-footer { break-inside:avoid; }
 }
 
 .button {

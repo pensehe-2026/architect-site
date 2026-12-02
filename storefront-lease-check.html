@@ -14,10 +14,10 @@
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://bauhaus.com.tw/storefront-lease-check.html" />
     <meta property="og:image" content="https://bauhaus.com.tw/assets/ho-chung-yang-hero.png" />
-    <link rel="stylesheet" href="styles.css?v=20261202-storefront-check" />
+    <link rel="stylesheet" href="styles.css?v=20261202-storefront-check-2" />
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Service","name":"台中店面開業與租賃前建築法規初評","url":"https://bauhaus.com.tw/storefront-lease-check.html","provider":{"@type":"Architect","name":"何中揚建築師事務所","telephone":"+886-4-2229-1885","email":"Hodesign2013@gmail.com"},"areaServed":{"@type":"City","name":"台中市"},"serviceType":["店面租賃前評估","變更使用執照","室內裝修許可"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"租店面簽約前為什麼要看使用執照？","acceptedAnswer":{"@type":"Answer","text":"使用執照可協助確認原核准用途；預計營業用途、樓層、面積及現況若不同，可能需要進一步辦理用途或裝修相關程序。"}},{"@type":"Question","name":"這份清單能判定店面一定可以開業嗎？","acceptedAnswer":{"@type":"Answer","text":"不能。本工具只協助整理資料與待確認項目，實際可行性仍須依地址、核准圖說、現況、預計用途及主管機關要求逐案判斷。"}}]}]}</script>
     <script src="analytics.js?v=20260910-ga4-direct" defer></script>
-    <script src="storefront-check.js?v=20261202" defer></script>
+    <script src="storefront-check.js?v=20261202-2" defer></script>
   </head>
   <body class="detail-page storefront-page">
     <header class="site-header detail-header" aria-label="網站導覽">
@@ -39,7 +39,8 @@
           <p class="eyebrow">Checklist Builder</p><h2>選擇店面條件</h2>
           <fieldset><legend>預計營業用途</legend><select name="use" required><option value="restaurant">餐廳／飲料店</option><option value="clinic">診所／醫療空間</option><option value="classroom">補習班／教學空間</option><option value="retail">零售商店／展示空間</option><option value="office">辦公空間</option><option value="other">其他營業用途</option></select></fieldset>
           <fieldset><legend>所在樓層</legend><div class="lease-choice-grid"><label class="lease-choice"><input type="radio" name="floor" value="ground" checked />一樓</label><label class="lease-choice"><input type="radio" name="floor" value="upper" />二樓以上</label><label class="lease-choice"><input type="radio" name="floor" value="basement" />地下樓層</label><label class="lease-choice"><input type="radio" name="floor" value="multiple" />跨樓層使用</label></div></fieldset>
-          <fieldset><legend>預計進行的工程</legend><div class="lease-choice-grid"><label class="lease-choice"><input type="checkbox" name="works" value="partition" />新增或拆除隔間</label><label class="lease-choice"><input type="checkbox" name="works" value="ceiling" />天花、牆面裝修</label><label class="lease-choice"><input type="checkbox" name="works" value="fire" />消防、排煙設備</label><label class="lease-choice"><input type="checkbox" name="works" value="sign" />外牆招牌</label></div></fieldset>
+          <fieldset><legend>建築物型態</legend><div class="lease-choice-grid"><label class="lease-choice lease-choice-wide"><input type="checkbox" name="building" value="condominium" />屬集合住宅（公寓、大樓、華廈、分層分戶）</label></div></fieldset>
+          <fieldset><legend>預計進行的工程</legend><div class="lease-choice-grid"><label class="lease-choice"><input type="checkbox" name="works" value="partition" />新增或拆除隔間</label><label class="lease-choice"><input type="checkbox" name="works" value="ceiling" />天花、牆面裝修</label><label class="lease-choice"><input type="checkbox" name="works" value="fire" />消防、排煙設備</label><label class="lease-choice"><input type="checkbox" name="works" value="sign" />外牆招牌</label><label class="lease-choice"><input type="checkbox" name="works" value="stairs" />樓梯變更</label><label class="lease-choice"><input type="checkbox" name="works" value="facade" />立面變更</label></div></fieldset>
           <fieldset><legend>房東目前能提供</legend><div class="lease-choice-grid"><label class="lease-choice"><input type="checkbox" name="records" value="license" />使用執照或用途資料</label><label class="lease-choice"><input type="checkbox" name="records" value="drawings" />核准竣工圖說</label></div></fieldset>
           <button class="button primary detail-button" type="submit">產生備件清單</button>
         </form>
@@ -48,6 +49,8 @@
           <p class="lease-notice">這不是開業許可或可行性判定。請勿只依清單簽約；實際仍須依建物地址、核准用途、圖說、現況、面積及主管機關要求逐案確認。</p>
           <div class="lease-result-section"><h3>先向房東或仲介索取</h3><ul id="leaseDocuments"></ul></div>
           <div class="lease-result-section"><h3>簽約前請專業人員確認</h3><ul id="leaseChecks"></ul></div>
+          <div class="lease-result-section no-print"><h3>相關表格與下載</h3><p class="lease-download-note">依勾選條件提供站內或主管機關下載入口；實際適用表格仍應由建築師或受理單位確認。</p><div class="lease-downloads" id="leaseDownloads"></div></div>
+          <footer class="lease-brand-footer"><strong>何中揚建築師事務所</strong><span>台中市西區自由路一段101號20樓202室｜04-22291885｜bauhaus.com.tw</span><small>本清單為簽約前資料準備提示，不是開業許可、法規審查結果或可行性保證。</small></footer>
           <div class="lease-actions no-print"><button class="button secondary detail-button" id="printLeaseChecklist" type="button">列印／另存 PDF</button><a class="button primary detail-button" href="https://line.me/R/ti/p/@680utsqm" target="_blank" rel="noreferrer">帶著清單詢問 LINE</a></div>
         </article>
       </section>
