@@ -1108,6 +1108,17 @@ h1 {
 .collaboration-hero h1 { max-width: 820px; font-size: clamp(38px, 6vw, 74px); line-height: 1.04; }
 .collaboration-hero p { position: relative; z-index: 1; }
 .collaboration-section { margin-top: 28px; }
+.advisor-feature { border-color: rgba(0, 137, 166, .38); background: linear-gradient(135deg, rgba(234, 246, 248, .96), rgba(255, 255, 255, .92)); }
+.advisor-intro { display: grid; grid-template-columns: .8fr 1.1fr 1.1fr; gap: 26px; align-items: start; }
+.advisor-intro .eyebrow { grid-column: 1 / -1; margin-bottom: -12px; }
+.advisor-intro h2 { margin: 0; }
+.advisor-intro p { margin: 0; color: var(--muted); line-height: 1.8; }
+.advisor-service-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 30px; }
+.advisor-service-grid article { padding: 22px; border: 1px solid rgba(20, 83, 111, .16); border-radius: 6px; background: rgba(255, 255, 255, .88); }
+.advisor-service-grid h3 { margin: 0 0 8px; color: var(--ink); font-size: 18px; }
+.advisor-service-grid p { margin: 0; color: var(--muted); line-height: 1.7; }
+.advisor-boundary { margin: 22px 0 0; padding: 16px 18px; border-left: 3px solid var(--accent); background: rgba(255,255,255,.78); color: var(--muted); line-height: 1.7; }
+.advisor-way { border-color: rgba(0, 137, 166, .42) !important; background: #f1fafb !important; }
 .collaboration-card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .collaboration-card-grid article, .collaboration-way-grid article { padding: 24px; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
 .collaboration-card-grid span { color: var(--accent); font-size: 12px; font-weight: 800; letter-spacing: .12em; }
@@ -1138,11 +1149,16 @@ h1 {
 .collaboration-home .button { flex: 0 0 auto; }
 
 @media (max-width: 900px) {
+  .advisor-intro { grid-template-columns: 1fr 1fr; }
+  .advisor-intro h2 { grid-column: 1 / -1; }
+  .advisor-service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .collaboration-way-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .collaboration-cta, .collaboration-home { align-items: flex-start; flex-direction: column; }
 }
 
 @media (max-width: 640px) {
+  .advisor-intro, .advisor-service-grid { grid-template-columns: 1fr; }
+  .advisor-intro h2 { grid-column: auto; }
   .collaboration-card-grid, .collaboration-way-grid, .collaboration-principles, .collaboration-prep { grid-template-columns: 1fr; }
   .collaboration-note { grid-column: auto; }
   .collaboration-card-grid article, .collaboration-way-grid article { padding: 20px; }
