@@ -1164,6 +1164,58 @@ h1 {
   .collaboration-card-grid article, .collaboration-way-grid article { padding: 20px; }
 }
 
+/* Building public safety notice page */
+.safety-hero { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 40px; align-items: center; border-top: 5px solid #d37337; }
+.safety-hero h1 { max-width: 760px; font-size: clamp(38px, 6vw, 70px); line-height: 1.04; }
+.safety-line-card { padding: 20px; border: 1px solid var(--line); border-radius: 8px; background: #fff; text-align: center; }
+.safety-line-card img { display: block; width: 100%; max-width: 210px; margin: 0 auto 14px; }
+.safety-line-card strong, .safety-line-card span, .safety-line-card small { display: block; }
+.safety-line-card strong { color: var(--ink); font-size: 18px; }
+.safety-line-card span { margin-top: 5px; color: #068f44; font-weight: 800; }
+.safety-line-card small { margin-top: 10px; color: var(--muted); line-height: 1.55; }
+.safety-section { margin-top: 28px; }
+.safety-path-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.safety-path-grid article { display: flex; flex-direction: column; min-height: 250px; padding: 24px; border: 1px solid var(--line); border-radius: 7px; background: #fff; }
+.safety-path-label { margin: 0; color: #b45424; font-size: 13px; font-weight: 800; letter-spacing: .08em; }
+.safety-path-grid h3, .safety-service-grid h3 { margin: 9px 0; color: var(--ink); font-size: 20px; }
+.safety-path-grid p:not(.safety-path-label), .safety-service-grid p { margin: 0; color: var(--muted); line-height: 1.75; }
+.safety-path-grid a { margin-top: auto; padding-top: 20px; color: var(--accent); font-weight: 800; }
+.safety-prepare-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.safety-prepare-grid ul { margin: 0; padding: 22px 22px 22px 44px; border: 1px solid var(--line); border-radius: 6px; background: #fff; line-height: 2; }
+.safety-privacy-note, .safety-boundary { margin: 22px 0 0; padding: 16px 18px; border-left: 3px solid #d37337; background: #fff8f3; color: var(--muted); line-height: 1.75; }
+.safety-defects { display: grid; grid-template-columns: .8fr 1.2fr; gap: 32px; background: linear-gradient(135deg, #eef6f7, #fff); }
+.safety-defects > div > p:last-child { color: var(--muted); line-height: 1.75; }
+.safety-defects ol { display: grid; gap: 1px; margin: 0; padding: 1px; list-style: none; background: var(--line); }
+.safety-defects li { display: grid; gap: 5px; padding: 18px 20px; background: #fff; }
+.safety-defects li strong { color: var(--ink); }
+.safety-defects li span { color: var(--muted); line-height: 1.65; }
+.safety-service-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.safety-service-grid article { padding: 22px; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+.safety-sources { display: grid; grid-template-columns: .9fr 1.1fr; gap: 30px; }
+.safety-sources p { color: var(--muted); line-height: 1.7; }
+.safety-sources ul { margin: 0; padding-left: 22px; line-height: 2; }
+.safety-sources a { color: var(--accent); font-weight: 700; }
+.safety-cta { display: flex; align-items: end; justify-content: space-between; gap: 30px; margin-top: 28px; padding: clamp(28px, 5vw, 54px); border-radius: 8px; background: #15333e; color: #fff; }
+.safety-cta h2 { max-width: 760px; margin: 0; color: #fff; font-size: clamp(28px, 4vw, 46px); line-height: 1.12; }
+.safety-cta p { max-width: 760px; color: rgba(255,255,255,.72); }
+.safety-cta .eyebrow { color: #76dc9c; }
+
+@media (max-width: 900px) {
+  .safety-hero { grid-template-columns: 1fr; }
+  .safety-line-card { display: grid; grid-template-columns: 120px minmax(0, 1fr); column-gap: 18px; align-items: center; text-align: left; }
+  .safety-line-card img { grid-row: 1 / 5; margin: 0; }
+  .safety-path-grid, .safety-service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .safety-defects, .safety-sources { grid-template-columns: 1fr; }
+  .safety-cta { align-items: flex-start; flex-direction: column; }
+}
+
+@media (max-width: 640px) {
+  .safety-line-card { display: block; text-align: center; }
+  .safety-line-card img { margin: 0 auto 14px; }
+  .safety-path-grid, .safety-prepare-grid, .safety-service-grid { grid-template-columns: 1fr; }
+  .safety-path-grid article { min-height: 0; }
+}
+
 .process-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

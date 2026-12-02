@@ -1117,7 +1117,7 @@
             "slug": "public-safety-inspection",
             "title": "建築物公共安全檢查",
             "description": "提供建築物公共安全檢查、缺失改善建議與申報流程協助。",
-            "href": "service.html?item=public-safety-inspection"
+            "href": "public-safety-notice.html"
         },
         {
             "slug": "signboard-application",
