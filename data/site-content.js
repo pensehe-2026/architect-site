@@ -1115,8 +1115,8 @@ window.SITE_CONTENT = {
     },
     {
       "slug": "public-safety-inspection",
-      "title": "建築物公共安全檢查",
-      "description": "提供建築物公共安全檢查、缺失改善建議與申報流程協助。",
+      "title": "建築物公共安全檢查與公安申報",
+      "description": "協助臺中市管委會、建物所有權人及營業場所確認公安申報範圍、準備檢查資料、處理缺失與後續申報。",
       "href": "public-safety-notice.html"
     },
     {
@@ -1129,7 +1129,7 @@ window.SITE_CONTENT = {
       "slug": "change-use-interior-permit",
       "title": "變更使用執照與室內裝修許可",
       "description": "協助建築物變更使用執照、室內裝修許可、圖說整合、法規檢討與送審流程。",
-      "href": "service.html?item=change-use-interior-permit",
+      "href": "change-use-interior-permit.html",
       "keywords": [
         "變更使用",
         "變更使用執照",

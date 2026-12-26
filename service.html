@@ -16,11 +16,11 @@
     <meta name="keywords" content="台中市建築師, 變更使用, 老屋延壽, 房屋拉皮, 室內裝修, 整建維護, 養生宅, 共生宅, 建案, 分戶, 合併戶, 法定空地分割" />
     <link rel="canonical" href="https://bauhaus.com.tw/service.html" />
     <link rel="stylesheet" href="styles.css?v=20260702-search-aio" />
-    <script src="analytics.js?v=20260910-ga4-direct" defer></script>
+    <script src="analytics.js?v=20261226-contact" defer></script>
   </head>
   <body class="detail-page">
     <header class="site-header detail-header" aria-label="網站導覽">
-      <a class="brand" href="index.html#top" aria-label="回到首頁">
+      <a class="brand" href="/#top" aria-label="回到首頁">
         <span class="brand-mark">H</span>
         <span class="brand-copy">
           <strong>何中揚建築師事務所</strong>
@@ -30,21 +30,21 @@
       <nav class="main-nav" aria-label="主要選單">
         <a href="about.html">關於我們</a>
         <a href="projects.html">作品集</a>
-        <a href="index.html#regulations">法規</a>
-        <a href="index.html#services">服務</a>
-        <a href="index.html#contact">聯絡</a>
+        <a href="/#regulations">法規</a>
+        <a href="/#services">服務</a>
+        <a href="/#contact">聯絡</a>
       </nav>
     </header>
     <main class="detail-main">
-      <a class="back-link" href="index.html#services">回服務項目</a>
+      <a class="back-link" href="/#services">回服務項目</a>
       <section class="detail-shell">
         <p class="eyebrow">Service</p>
         <h1 id="serviceTitle">服務項目</h1>
         <p id="serviceDescription"></p>
         <div class="detail-highlights" id="serviceHighlights"></div>
         <div class="detail-actions">
-          <a class="button primary detail-button" href="index.html#contact">聯絡諮詢</a>
-          <a class="button secondary detail-button" href="index.html#regulations">查看法規專區</a>
+          <a class="button primary detail-button" href="/#contact">聯絡諮詢</a>
+          <a class="button secondary detail-button" href="/#regulations">查看法規專區</a>
         </div>
       </section>
       <section class="service-detail-content" id="serviceDetailContent"></section>
@@ -184,7 +184,7 @@
             <div class="consult-box">
               <h2>先諮詢，再決定怎麼做</h2>
               <p>若不確定是否符合補助、住戶同意比例如何處理、需要哪些技師或施工廠商，可先聯絡本所協助做第一輪判斷。</p>
-              <a class="button primary detail-button" href="index.html#contact">預約顧問諮詢</a>
+              <a class="button primary detail-button" href="/#contact">預約顧問諮詢</a>
             </div>
           </section>
 
@@ -219,6 +219,8 @@
         const dedicatedPages = {
           "old-house-life-extension": "https://bauhaus.com.tw/old-house-life-extension.html",
           "urban-renewal-maintenance": "https://bauhaus.com.tw/urban-renewal-maintenance.html",
+          "public-safety-inspection": "https://bauhaus.com.tw/public-safety-notice.html",
+          "change-use-interior-permit": "https://bauhaus.com.tw/change-use-interior-permit.html",
         };
         const dedicatedServiceUrl =
           dedicatedPages[service.slug] || `https://bauhaus.com.tw/service.html?item=${encodeURIComponent(service.slug)}`;
@@ -265,7 +267,7 @@
               "@id": `${serviceUrl}#breadcrumb`,
               "itemListElement": [
                 { "@type": "ListItem", "position": 1, "name": "首頁", "item": "https://bauhaus.com.tw/" },
-                { "@type": "ListItem", "position": 2, "name": "服務項目", "item": "https://bauhaus.com.tw/index.html#services" },
+                { "@type": "ListItem", "position": 2, "name": "服務項目", "item": "https://bauhaus.com.tw/#services" },
                 { "@type": "ListItem", "position": 3, "name": service.title, "item": serviceUrl }
               ]
             },

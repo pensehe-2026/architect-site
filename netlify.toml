@@ -2,6 +2,87 @@
   publish = "."
   command = "python scripts/sync_json_to_js.py"
 
+[build.processing.html]
+  pretty_urls = false
+
+# Retain the site's existing .html canonicals and redirect their older aliases.
+[[redirects]]
+  from = "/index.html"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/projects"
+  to = "/projects.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/public-safety-notice"
+  to = "/public-safety-notice.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/storefront-lease-check"
+  to = "/storefront-lease-check.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/urban-renewal-maintenance"
+  to = "/urban-renewal-maintenance.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/old-house-life-extension"
+  to = "/old-house-life-extension.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/collaboration"
+  to = "/collaboration.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/change-use-interior-permit"
+  to = "/change-use-interior-permit.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/service"
+  to = "/public-safety-notice.html"
+  status = 301
+  force = true
+  query = { item = "public-safety-inspection" }
+
+[[redirects]]
+  from = "/service.html"
+  to = "/public-safety-notice.html"
+  status = 301
+  force = true
+  query = { item = "public-safety-inspection" }
+
+[[redirects]]
+  from = "/service"
+  to = "/change-use-interior-permit.html"
+  status = 301
+  force = true
+  query = { item = "change-use-interior-permit" }
+
+[[redirects]]
+  from = "/service.html"
+  to = "/change-use-interior-permit.html"
+  status = 301
+  force = true
+  query = { item = "change-use-interior-permit" }
+
+
 [[headers]]
   for = "/admin/*"
   [headers.values]

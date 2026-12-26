@@ -158,7 +158,7 @@ def write_old_house_page(site: dict) -> None:
                 "provider": {
                     "@type": "Architect",
                     "name": "何中揚建築師事務所",
-                    "url": url("index.html"),
+                    "url": url(""),
                     "telephone": "+886-4-2229-1885",
                     "email": "Hodesign2013@gmail.com",
                     "address": {
@@ -172,8 +172,8 @@ def write_old_house_page(site: dict) -> None:
             {
                 "@type": "BreadcrumbList",
                 "itemListElement": [
-                    {"@type": "ListItem", "position": 1, "name": "首頁", "item": url("index.html")},
-                    {"@type": "ListItem", "position": 2, "name": "服務項目", "item": url("index.html#services")},
+                    {"@type": "ListItem", "position": 1, "name": "首頁", "item": url("")},
+                    {"@type": "ListItem", "position": 2, "name": "服務項目", "item": url("#services")},
                     {"@type": "ListItem", "position": 3, "name": "台中老屋延壽與老宅延壽", "item": page_url},
                 ],
             },
@@ -212,21 +212,21 @@ def write_old_house_page(site: dict) -> None:
     <meta name="twitter:description" content="資格初判、住戶共識、結構安全性能評估、修繕項目、申請文件與施工請款流程。" />
     <link rel="stylesheet" href="styles.css?v=20260716-old-house-seo" />
     <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
-    <script src="analytics.js?v=20260910-ga4-direct" defer></script>
+    <script src="analytics.js?v=20261226-contact" defer></script>
   </head>
   <body class="detail-page old-house-page">
     <header class="site-header detail-header" aria-label="網站導覽">
-      <a class="brand" href="index.html#top" aria-label="回到首頁"><span class="brand-mark">H</span><span class="brand-copy"><strong>何中揚建築師事務所</strong><span>HO CHUNG YANG Architecture firm + Yu-Yi Interior Design</span></span></a>
-      <nav class="main-nav" aria-label="主要選單"><a href="about.html">關於我們</a><a href="projects.html">作品集</a><a href="index.html#updates">動態</a><a href="index.html#regulations">法規</a><a href="index.html#services" aria-current="page">服務</a><a href="index.html#contact">聯絡</a></nav>
+      <a class="brand" href="/#top" aria-label="回到首頁"><span class="brand-mark">H</span><span class="brand-copy"><strong>何中揚建築師事務所</strong><span>HO CHUNG YANG Architecture firm + Yu-Yi Interior Design</span></span></a>
+      <nav class="main-nav" aria-label="主要選單"><a href="about.html">關於我們</a><a href="projects.html">作品集</a><a href="/#updates">動態</a><a href="/#regulations">法規</a><a href="/#services" aria-current="page">服務</a><a href="/#contact">聯絡</a></nav>
     </header>
     <main class="detail-main">
-      <nav class="breadcrumb" aria-label="麵包屑"><a href="index.html">首頁</a><span>/</span><a href="index.html#services">服務項目</a><span>/</span><span>老屋延壽</span></nav>
+      <nav class="breadcrumb" aria-label="麵包屑"><a href="/">首頁</a><span>/</span><a href="/#services">服務項目</a><span>/</span><span>老屋延壽</span></nav>
       <section class="detail-shell old-house-intro">
         <p class="eyebrow">Taichung Old House Life Extension</p>
         <h1>台中老屋延壽與老宅延壽申請</h1>
         <p>{html_escape(detail.get('lead') or service.get('description'))}</p>
         <div class="detail-highlights">{highlights}</div>
-        <div class="detail-actions"><a class="button primary detail-button" href="index.html#contact">預約資格初判</a><a class="button secondary detail-button" href="#downloads">下載申請文件</a></div>
+        <div class="detail-actions"><a class="button primary detail-button" href="/#contact">預約資格初判</a><a class="button secondary detail-button" href="#downloads">下載申請文件</a></div>
         <p class="source-stamp">資料依據：臺中市政府都市發展局老宅延壽專區及內政部公告；本頁最近整理日期 {html_escape(latest_date)}。</p>
       </section>
       <section class="expertise-note" aria-label="專業服務說明">
@@ -238,7 +238,7 @@ def write_old_house_page(site: dict) -> None:
         <section class="detail-section" id="process"><div class="detail-section-heading"><div><p class="eyebrow">Process</p><h2>老屋延壽申請流程</h2></div></div><div class="process-grid">{process}</div></section>
         <section class="detail-section split-section"><div><p class="eyebrow">Official Flow</p><h2>主管機關申請流程圖</h2><p>可先用上方六個步驟掌握全貌，再開啟官方流程圖核對申請順序與文件。</p></div><a class="source-image-link" href="{html_escape(detail.get('sourceImage'))}" target="_blank" rel="noreferrer"><img src="{html_escape(detail.get('sourceImage'))}" alt="台中老宅延壽建築物修繕補助申請流程圖" /></a></section>
         <section class="detail-section detail-card-grid">{sections}</section>
-        <section class="detail-section split-section"><div><p class="eyebrow">Checklist</p><h2>申請前可先準備</h2><ul class="document-list">{documents}</ul></div><div class="consult-box"><h2>先做資格初判</h2><p>可先提供建物地址、屋齡、樓層數、使用執照或建物登記資料、住戶共識與現況照片，由本所協助整理下一步。</p><a class="button primary detail-button" href="index.html#contact">聯絡何中揚建築師事務所</a></div></section>
+        <section class="detail-section split-section"><div><p class="eyebrow">Checklist</p><h2>申請前可先準備</h2><ul class="document-list">{documents}</ul></div><div class="consult-box"><h2>先做資格初判</h2><p>可先提供建物地址、屋齡、樓層數、使用執照或建物登記資料、住戶共識與現況照片，由本所協助整理下一步。</p><a class="button primary detail-button" href="/#contact">聯絡何中揚建築師事務所</a></div></section>
         <section class="detail-section" id="faq"><div class="detail-section-heading"><div><p class="eyebrow">FAQ</p><h2>台中老屋延壽常見問題</h2></div></div><div class="faq-list">{faq_html}</div></section>
         <section class="detail-section" id="downloads"><div class="detail-section-heading"><div><p class="eyebrow">Official Resources</p><h2>公告、簡報與申請表下載</h2></div><p class="section-note">附件已整理於本站，點選後可直接開啟或下載。</p></div><div class="resource-grid">{resources}</div></section>
       </div>
@@ -378,7 +378,7 @@ def write_urban_renewal_page(site: dict) -> None:
                 "provider": {
                     "@type": "Architect",
                     "name": "何中揚建築師事務所",
-                    "url": url("index.html"),
+                    "url": url(""),
                     "telephone": "+886-4-2229-1885",
                     "email": "Hodesign2013@gmail.com",
                     "address": {
@@ -392,8 +392,8 @@ def write_urban_renewal_page(site: dict) -> None:
             {
                 "@type": "BreadcrumbList",
                 "itemListElement": [
-                    {"@type": "ListItem", "position": 1, "name": "首頁", "item": url("index.html")},
-                    {"@type": "ListItem", "position": 2, "name": "服務項目", "item": url("index.html#services")},
+                    {"@type": "ListItem", "position": 1, "name": "首頁", "item": url("")},
+                    {"@type": "ListItem", "position": 2, "name": "服務項目", "item": url("#services")},
                     {"@type": "ListItem", "position": 3, "name": "都市更新整建維護", "item": page_url},
                 ],
             },
@@ -432,21 +432,21 @@ def write_urban_renewal_page(site: dict) -> None:
     <meta name="twitter:description" content="中央與臺中市補助比較、資格初判、住戶共識、事業計畫、審議、設計施工與文件下載。" />
     <link rel="stylesheet" href="styles.css?v=20260730-urban-renewal" />
     <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
-    <script src="analytics.js?v=20260910-ga4-direct" defer></script>
+    <script src="analytics.js?v=20261226-contact" defer></script>
   </head>
   <body class="detail-page urban-renewal-page">
     <header class="site-header detail-header" aria-label="網站導覽">
-      <a class="brand" href="index.html#top" aria-label="回到首頁"><span class="brand-mark">H</span><span class="brand-copy"><strong>何中揚建築師事務所</strong><span>HO CHUNG YANG Architecture firm + Yu-Yi Interior Design</span></span></a>
-      <nav class="main-nav" aria-label="主要選單"><a href="about.html">關於我們</a><a href="projects.html">作品集</a><a href="index.html#updates">動態</a><a href="index.html#regulations">法規</a><a href="index.html#services" aria-current="page">服務</a><a href="index.html#contact">聯絡</a></nav>
+      <a class="brand" href="/#top" aria-label="回到首頁"><span class="brand-mark">H</span><span class="brand-copy"><strong>何中揚建築師事務所</strong><span>HO CHUNG YANG Architecture firm + Yu-Yi Interior Design</span></span></a>
+      <nav class="main-nav" aria-label="主要選單"><a href="about.html">關於我們</a><a href="projects.html">作品集</a><a href="/#updates">動態</a><a href="/#regulations">法規</a><a href="/#services" aria-current="page">服務</a><a href="/#contact">聯絡</a></nav>
     </header>
     <main class="detail-main">
-      <nav class="breadcrumb" aria-label="麵包屑"><a href="index.html">首頁</a><span>/</span><a href="index.html#services">服務項目</a><span>/</span><span>都市更新整建維護</span></nav>
+      <nav class="breadcrumb" aria-label="麵包屑"><a href="/">首頁</a><span>/</span><a href="/#services">服務項目</a><span>/</span><span>都市更新整建維護</span></nav>
       <section class="detail-shell urban-renewal-intro">
         <p class="eyebrow">Urban Renewal Renovation &amp; Maintenance</p>
         <h1>台中都市更新整建維護</h1>
         <p>{html_escape(detail.get('lead') or service.get('description'))}</p>
         <div class="detail-highlights">{highlights}</div>
-        <div class="detail-actions"><a class="button primary detail-button" href="index.html#contact">預約資格初判</a><a class="button secondary detail-button" href="#downloads">閱讀與下載文件</a></div>
+        <div class="detail-actions"><a class="button primary detail-button" href="/#contact">預約資格初判</a><a class="button secondary detail-button" href="#downloads">閱讀與下載文件</a></div>
         <p class="source-stamp">內容依據：112 至 115 年中央都市更新基金作業須知、臺中市整建維護資料及使用者提供簡報；本頁最近整理日期 {html_escape(source_date)}。補助條件與額度以申請年度公告為準。</p>
       </section>
       <section class="expertise-note" aria-label="專業服務說明">
@@ -464,7 +464,7 @@ def write_urban_renewal_page(site: dict) -> None:
         {presentation_html}
         <section class="detail-section" id="process"><div class="detail-section-heading"><div><p class="eyebrow">Process</p><h2>都市更新整建維護申請流程</h2></div></div><div class="process-grid">{process}</div></section>
         <section class="detail-section detail-card-grid">{sections}</section>
-        <section class="detail-section split-section"><div><p class="eyebrow">Checklist</p><h2>申請前可先準備</h2><ul class="document-list">{documents}</ul></div><div class="consult-box"><h2>先確認條件，再投入計畫成本</h2><p>可先提供建物地址、屋齡、使用執照或合法建築物證明、權屬資料、住戶共識與想改善項目，由本所協助比較中央及臺中市補助路徑。</p><a class="button primary detail-button" href="index.html#contact">聯絡何中揚建築師事務所</a></div></section>
+        <section class="detail-section split-section"><div><p class="eyebrow">Checklist</p><h2>申請前可先準備</h2><ul class="document-list">{documents}</ul></div><div class="consult-box"><h2>先確認條件，再投入計畫成本</h2><p>可先提供建物地址、屋齡、使用執照或合法建築物證明、權屬資料、住戶共識與想改善項目，由本所協助比較中央及臺中市補助路徑。</p><a class="button primary detail-button" href="/#contact">聯絡何中揚建築師事務所</a></div></section>
         <section class="detail-section" id="faq"><div class="detail-section-heading"><div><p class="eyebrow">FAQ</p><h2>台中整建維護常見問題</h2></div></div><div class="faq-list">{faq_html}</div></section>
         <section class="detail-section" id="downloads"><div class="detail-section-heading"><div><p class="eyebrow">Documents</p><h2>計畫範例、補助摺頁與作業須知</h2></div><p class="section-note">每份文件均可直接線上閱讀，或下載 PDF 留存。</p></div><div class="document-resource-grid">{resources}</div></section>
       </div>
@@ -528,7 +528,7 @@ def write_search_index(site: dict, taichung: dict, nlma: dict) -> None:
   </head>
   <body class="detail-page search-index-page">
     <header class="site-header detail-header" aria-label="網站導覽">
-      <a class="brand" href="index.html#top" aria-label="回首頁">
+      <a class="brand" href="/#top" aria-label="回首頁">
         <span class="brand-mark">H</span>
         <span class="brand-copy">
           <strong>何中揚建築師事務所</strong>
@@ -538,9 +538,9 @@ def write_search_index(site: dict, taichung: dict, nlma: dict) -> None:
       <nav class="main-nav" aria-label="主要導覽">
         <a href="about.html">關於我們</a>
         <a href="projects.html">作品集</a>
-        <a href="index.html#services">服務</a>
-        <a href="index.html#regulations">法規</a>
-        <a href="index.html#contact">聯絡</a>
+        <a href="/#services">服務</a>
+        <a href="/#regulations">法規</a>
+        <a href="/#contact">聯絡</a>
       </nav>
     </header>
     <main class="detail-main">
@@ -553,6 +553,10 @@ def write_search_index(site: dict, taichung: dict, nlma: dict) -> None:
         <article class="detail-info-card">
           <h2>服務項目</h2>
           <ul>{services}</ul>
+          <ul>
+            <li><a href="collaboration.html">建築師專案顧問與長期合作</a></li>
+            <li><a href="urban-renewal-maintenance.html#siwei-case">臺中西區四維大廈整建維護案例</a></li>
+          </ul>
         </article>
         <article class="detail-info-card">
           <h2>常見搜尋問答</h2>
@@ -598,15 +602,16 @@ def main() -> None:
     taichung = read_json(ROOT / "data" / "taichung-regulations.json")
     nlma = read_json(ROOT / "data" / "nlma-regulations.json")
     write_old_house_page(site)
-    write_urban_renewal_page(site)
+    # The renovation page is maintained directly and includes a reviewed case study.
     write_search_index(site, taichung, nlma)
 
     urls: list[tuple[str, str, str]] = [
-        (url("index.html"), "1.0", "weekly"),
+        (url(""), "1.0", "weekly"),
         (url("search-index.html"), "0.9", "weekly"),
-        (url(STOREFRONT_CHECK[0]), "0.9", "monthly"),
         (url("about.html"), "0.9", "monthly"),
         (url("projects.html"), "0.9", "monthly"),
+        (url("collaboration.html"), "0.9", "monthly"),
+        (url(STOREFRONT_CHECK[0]), "0.9", "monthly"),
         (url("central-interpretations.html"), "0.8", "monthly"),
         (url("nlma-regulations.html"), "0.8", "weekly"),
         (url("taichung-regulations.html"), "0.8", "weekly"),
@@ -635,9 +640,8 @@ def main() -> None:
             urls.append((url(f"taichung-regulation-detail.html?id={quote(item['id'])}"), "0.5", "monthly"))
 
     updated_urls = {
-        url("index.html"),
+        url(""),
         url("search-index.html"),
-        url("urban-renewal-maintenance.html"),
     }
     sitemap_rows = [
         sitemap_entry(

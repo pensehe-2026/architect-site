@@ -57,18 +57,21 @@
     document.head.appendChild(script);
 
     document.addEventListener("click", function (event) {
-      const link = event.target.closest("a[href]");
+      const link = event.target instanceof Element ? event.target.closest("a[href]") : null;
       if (!link) return;
 
-      const href = link.getAttribute("href") || "";
+      const destination = new URL(link.href, window.location.href);
       let method = "";
-      if (href.startsWith("tel:")) method = "phone";
-      else if (href.startsWith("mailto:")) method = "email";
-      else if (/line\.me|lin\.ee/i.test(href)) method = "line";
+      if (destination.protocol === "tel:") method = "phone";
+      else if (destination.protocol === "mailto:") method = "email";
+      else if (destination.protocol === "https:" && /(?:^|\.)(?:line\.me|lin\.ee)$/.test(destination.hostname)) {
+        method = "line";
+      }
 
       if (method) {
         window.gtag("event", "contact_click", {
           contact_method: method,
+          contact_type: method,
           page_path: window.location.pathname,
         });
       }
