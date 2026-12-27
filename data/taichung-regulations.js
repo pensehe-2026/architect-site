@@ -1,7 +1,7 @@
 window.TAICHUNG_REGULATIONS = {
   "source": "臺中市政府主管法規查詢系統",
   "sourceUrl": "https://law.taichung.gov.tw/LawCategoryMain.aspx?type=M&CategoryID=0308",
-  "generatedAt": "2026-12-27T06:39:26+08:00",
+  "generatedAt": "2026-12-28T06:50:35+08:00",
   "total": 353,
   "categories": [
     {
