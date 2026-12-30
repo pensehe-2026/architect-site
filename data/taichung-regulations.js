@@ -1,8 +1,8 @@
 window.TAICHUNG_REGULATIONS = {
   "source": "臺中市政府主管法規查詢系統",
   "sourceUrl": "https://law.taichung.gov.tw/LawCategoryMain.aspx?type=M&CategoryID=0308",
-  "generatedAt": "2026-12-28T06:50:35+08:00",
-  "total": 353,
+  "generatedAt": "2026-12-30T08:06:42+08:00",
+  "total": 354,
   "categories": [
     {
       "id": "030801",
@@ -9409,8 +9409,38 @@ window.TAICHUNG_REGULATIONS = {
       "id": "030804",
       "slug": "announcements",
       "name": "公告",
-      "count": 75,
+      "count": 76,
       "items": [
+        {
+          "id": "GL004854",
+          "dateRoc": "115.12.23",
+          "date": "2026-12-23",
+          "title": "公告本局委託「高雄市機械安全協會等9家檢查機構」辦理本市建築物昇降設備、機械停車設備竣工檢查及安全檢查業務，並代為核發使用許可證。",
+          "type": "公告",
+          "href": "LawContent.aspx?id=GL004854",
+          "officialUrl": "https://law.taichung.gov.tw/LawContent.aspx?id=GL004854",
+          "categoryId": "030804",
+          "categorySlug": "announcements",
+          "categoryName": "公告",
+          "localPage": "assets/regulations/taichung/pages/GL004854.html",
+          "fields": {
+            "法規名稱": "公告本局委託「高雄市機械安全協會等9家檢查機構」辦理本市建築物昇降設備、機械停車設備竣工檢查及安全檢查業務，並代為核發使用許可證。",
+            "公發布日": "民國 115 年 12 月 23 日",
+            "發文字號": "中市都管字第1150277788號公告",
+            "法規體系": "臺中市法規/都市發展類/公告",
+            "全文檔案": "中市都管字第1150277788號公告.pdf"
+          },
+          "attachments": [
+            {
+              "name": "中市都管字第1150277788號公告.pdf",
+              "officialUrl": "https://law.taichung.gov.tw/Download.ashx?FileID=137548&id=GL004854&type=LAW",
+              "localFile": "assets/regulations/taichung/files/GL004854/中市都管字第1150277788號公告.pdf"
+            }
+          ],
+          "paragraphs": [
+            "如附件檔。"
+          ]
+        },
         {
           "id": "GL004816",
           "dateRoc": "115.08.31",
@@ -11895,6 +11925,36 @@ window.TAICHUNG_REGULATIONS = {
   ],
   "latestAnnouncements": [
     {
+      "id": "GL004854",
+      "dateRoc": "115.12.23",
+      "date": "2026-12-23",
+      "title": "公告本局委託「高雄市機械安全協會等9家檢查機構」辦理本市建築物昇降設備、機械停車設備竣工檢查及安全檢查業務，並代為核發使用許可證。",
+      "type": "公告",
+      "href": "LawContent.aspx?id=GL004854",
+      "officialUrl": "https://law.taichung.gov.tw/LawContent.aspx?id=GL004854",
+      "categoryId": "030804",
+      "categorySlug": "announcements",
+      "categoryName": "公告",
+      "localPage": "assets/regulations/taichung/pages/GL004854.html",
+      "fields": {
+        "法規名稱": "公告本局委託「高雄市機械安全協會等9家檢查機構」辦理本市建築物昇降設備、機械停車設備竣工檢查及安全檢查業務，並代為核發使用許可證。",
+        "公發布日": "民國 115 年 12 月 23 日",
+        "發文字號": "中市都管字第1150277788號公告",
+        "法規體系": "臺中市法規/都市發展類/公告",
+        "全文檔案": "中市都管字第1150277788號公告.pdf"
+      },
+      "attachments": [
+        {
+          "name": "中市都管字第1150277788號公告.pdf",
+          "officialUrl": "https://law.taichung.gov.tw/Download.ashx?FileID=137548&id=GL004854&type=LAW",
+          "localFile": "assets/regulations/taichung/files/GL004854/中市都管字第1150277788號公告.pdf"
+        }
+      ],
+      "paragraphs": [
+        "如附件檔。"
+      ]
+    },
+    {
       "id": "GL004816",
       "dateRoc": "115.08.31",
       "date": "2026-08-31",
@@ -11918,36 +11978,6 @@ window.TAICHUNG_REGULATIONS = {
           "name": "中市都工字第1150183326號公告.pdf",
           "officialUrl": "https://law.taichung.gov.tw/Download.ashx?FileID=137028&id=GL004816&type=LAW",
           "localFile": "assets/regulations/taichung/files/GL004816/中市都工字第1150183326號公告.pdf"
-        }
-      ],
-      "paragraphs": [
-        "如附件檔。"
-      ]
-    },
-    {
-      "id": "GL004817",
-      "dateRoc": "115.08.31",
-      "date": "2026-08-31",
-      "title": "修正本市建築物施工管理相關作業規定及表單，並自115年8月31日起生效。",
-      "type": "公告",
-      "href": "LawContent.aspx?id=GL004817",
-      "officialUrl": "https://law.taichung.gov.tw/LawContent.aspx?id=GL004817",
-      "categoryId": "030804",
-      "categorySlug": "announcements",
-      "categoryName": "公告",
-      "localPage": "assets/regulations/taichung/pages/GL004817.html",
-      "fields": {
-        "法規名稱": "修正本市建築物施工管理相關作業規定及表單，並自115年8月31日起生效。",
-        "公發布日": "民國 115 年 08 月 31 日",
-        "發文字號": "中市都工字第11501833261號公告",
-        "法規體系": "臺中市法規/都市發展類/公告",
-        "全文檔案": "中市都工字第11501833261號公告及附件.pdf"
-      },
-      "attachments": [
-        {
-          "name": "中市都工字第11501833261號公告及附件.pdf",
-          "officialUrl": "https://law.taichung.gov.tw/Download.ashx?FileID=137029&id=GL004817&type=LAW",
-          "localFile": "assets/regulations/taichung/files/GL004817/中市都工字第11501833261號公告及附件.pdf"
         }
       ],
       "paragraphs": [
